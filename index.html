@@ -3,115 +3,194 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Nihatha Mohamed Thaha | Head of Operations & Business Transformation</title>
+  <title>Nihatha Mohamed Thaha | Head of Operations &amp; Business Transformation</title>
   <style>
     :root {
       --navy: #14365d;
+      --navy-dark: #0e2744;
       --teal: #1f7a8c;
+      --accent: #7dd3fc;
       --bg: #f8fafc;
       --text: #1e293b;
       --muted: #475569;
       --card: #ffffff;
+      --border: #e2e8f0;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.6;
+      line-height: 1.65;
     }
-    header {
-      background: var(--navy);
-      color: #fff;
-      padding: 4rem 1.5rem;
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--navy-dark);
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+      padding: 0.7rem 1rem;
       text-align: center;
     }
-    header h1 { font-size: 2.2rem; letter-spacing: 0.5px; margin-bottom: 0.5rem; }
-    header p.title { font-size: 1.15rem; color: #cbd5e1; margin-bottom: 0.5rem; }
-    header p.tags { font-size: 0.95rem; color: #7dd3fc; margin-bottom: 1.5rem; }
+    nav a {
+      color: #e2e8f0;
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+      margin: 0 0.75rem;
+      display: inline-block;
+    }
+    nav a:hover { color: var(--accent); }
+    header {
+      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 100%);
+      color: #fff;
+      padding: 3.75rem 1.5rem 3.25rem;
+      text-align: center;
+    }
+    header img {
+      width: 132px;
+      height: 132px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: top;
+      border: 3px solid var(--accent);
+      margin-bottom: 1.1rem;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+    }
+    header h1 { font-size: 2.15rem; letter-spacing: 0.5px; margin-bottom: 0.45rem; }
+    header p.title { font-size: 1.12rem; color: #e2e8f0; margin-bottom: 0.45rem; font-weight: 500; }
+    header p.tags { font-size: 0.94rem; color: var(--accent); margin-bottom: 1.6rem; }
+    .btn-group { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; }
     .btn {
       display: inline-block;
       background: var(--teal);
       color: #fff;
-      padding: 0.7rem 1.4rem;
+      padding: 0.68rem 1.35rem;
       border-radius: 6px;
       text-decoration: none;
       font-weight: 600;
-      margin: 0.25rem;
+      font-size: 0.92rem;
+      transition: opacity 0.2s;
     }
-    .btn.outline { background: transparent; border: 1.5px solid #fff; }
-    .container { max-width: 960px; margin: 0 auto; padding: 2.5rem 1.5rem; }
+    .btn:hover { opacity: 0.92; }
+    .btn.outline { background: transparent; border: 1.5px solid rgba(255,255,255,0.85); }
+    .container { max-width: 980px; margin: 0 auto; padding: 2.75rem 1.5rem; }
+    section { margin-bottom: 3rem; scroll-margin-top: 64px; }
     h2 {
       color: var(--navy);
       border-bottom: 2px solid var(--teal);
-      padding-bottom: 0.4rem;
-      margin-bottom: 1.25rem;
-      font-size: 1.35rem;
+      padding-bottom: 0.45rem;
+      margin-bottom: 1.35rem;
+      font-size: 1.3rem;
       text-transform: uppercase;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.6px;
     }
     .metrics {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
       gap: 1rem;
-      margin-bottom: 2.5rem;
     }
     .metric-card {
       background: var(--navy);
       color: #fff;
       padding: 1.4rem;
       border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(20,54,93,0.12);
     }
     .metric-card.alt { background: var(--teal); }
-    .metric-card strong { display: block; font-size: 1.8rem; margin-bottom: 0.3rem; }
+    .metric-card strong { display: block; font-size: 1.85rem; margin-bottom: 0.3rem; }
     .grid-3 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
       gap: 1rem;
-      margin-bottom: 2.5rem;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+      gap: 1.15rem;
     }
     .card {
       background: var(--card);
-      padding: 1.3rem;
+      padding: 1.4rem;
       border-radius: 8px;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
     }
-    .card h3 { color: var(--navy); font-size: 1.05rem; margin-bottom: 0.5rem; }
+    .card h3 { color: var(--navy); font-size: 1.06rem; margin-bottom: 0.35rem; }
+    .meta { font-size: 0.85rem; color: var(--teal); font-weight: 600; margin-bottom: 0.75rem; }
     ul { padding-left: 1.2rem; color: var(--muted); }
-    li { margin-bottom: 0.35rem; }
-    .case { margin-bottom: 1.25rem; }
+    li { margin-bottom: 0.4rem; }
+    .case-label { font-weight: 700; color: var(--text); }
+    .portfolio-box {
+      background: linear-gradient(to right, #ffffff, #f0f9ff);
+      border-left: 4px solid var(--teal);
+    }
+    .folder-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.65rem;
+      margin: 1.1rem 0 1.4rem;
+    }
+    .folder-pill {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      padding: 0.6rem 0.85rem;
+      border-radius: 6px;
+      font-size: 0.88rem;
+      color: var(--navy);
+      font-weight: 500;
+    }
     footer {
       text-align: center;
-      padding: 2rem 1rem;
-      background: #e2e8f0;
-      color: var(--muted);
+      padding: 2.25rem 1rem;
+      background: var(--navy-dark);
+      color: #cbd5e1;
       font-size: 0.9rem;
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+    @media (max-width: 500px) {
+      .grid-2 { grid-template-columns: 1fr; }
+      header h1 { font-size: 1.75rem; }
     }
   </style>
 </head>
 <body>
 
-html
+<nav>
+  <a href="#summary">Summary</a>
+  <a href="#impact">Impact</a>
+  <a href="#capabilities">Capabilities</a>
+  <a href="#engagements">Case Studies</a>
+  <a href="#portfolio">Portfolio Archive</a>
+  <a href="#credentials">Credentials</a>
+</nav>
+
 <header>
-  <img src="Profile.jpg" alt="Nihatha Mohamed Thaha" style="width:130px;height:130px;border-radius:50%;object-fit:cover;object-position:top;border:3px solid #7dd3fc;margin-bottom:1rem;">
+  <img src="Profile.jpg" alt="Nihatha Mohamed Thaha" />
   <h1>NIHATHA MOHAMED THAHA</h1>
   <p class="title">Head of Operations | Business Transformation | Operational Excellence</p>
-  <p class="tags">AI-Enabled Operations • Agentic &amp; Generative AI • Lean Six Sigma Black Belt • SAP CRM 7.0</p>
-  <a href="mailto:mnihatha@gmail.com" class="btn">Get in Touch</a>
-  <a href="Nihatha_Resume_2Page.pdf" target="_blank" class="btn outline">Download Resume (PDF)</a>
-  <a href="https://linkedin.com" target="_blank" class="btn outline">LinkedIn Profile</a>
+  <p class="tags">AI-Enabled Operations &bull; Agentic &amp; Generative AI &bull; Lean Six Sigma Black Belt &bull; SAP CRM 7.0</p>
+  <div class="btn-group">
+    <a href="mailto:mnihatha@gmail.com" class="btn">Get in Touch</a>
+    <a href="Nihatha_Resume_2Page.pdf" target="_blank" class="btn outline">Download Resume (PDF)</a>
+    <a href="https://bit.ly" target="_blank" class="btn outline">Project Portfolio</a>
+    <a href="https://linkedin.com" target="_blank" class="btn outline">LinkedIn Profile</a>
+  </div>
 </header>
 
 <div class="container">
 
-  <section style="margin-bottom: 2.5rem;">
+  <section id="summary">
     <h2>Executive Summary</h2>
-    <p>
-      Business Operations and Transformation leader with <strong>15+ years</strong> of cross-functional experience across manufacturing, hospitality, interior solutions, education, and consulting. Proven record of translating business priorities into structured operating processes, KPIs, governance mechanisms, and measurable performance outcomes—combining Lean Six Sigma Black Belt execution with SAP CRM 7.0 functional consulting and AI-enabled analytics.
-    </p>
+    <div class="card">
+      <p>
+        Business Operations and Transformation leader with <strong>15+ years</strong> of cross-functional experience across manufacturing, hospitality, interior solutions, education, and enterprise consulting. Proven record of translating strategic business priorities into structured operating processes, KPI governance mechanisms, and measurable profitability outcomes&mdash;combining <strong>Lean Six Sigma Black Belt</strong> execution with <strong>SAP CRM 7.0</strong> functional consulting and <strong>AI-enabled analytics</strong>.
+      </p>
+    </div>
   </section>
 
-  <section>
+  <section id="impact">
     <h2>Selected Operational Impact</h2>
     <div class="metrics">
       <div class="metric-card">
@@ -124,30 +203,30 @@ html
       </div>
       <div class="metric-card">
         <strong>INR 3 Cr</strong>
-        B2B project pipeline built in premium interior solutions
+        B2B project pipeline built in premium architectural &amp; interior solutions
       </div>
       <div class="metric-card alt">
         <strong>14+</strong>
-        Property hotel-chain partnership secured for a linen venture built from inception
+        Property hotel-chain partnership secured for a hospitality linen venture built from inception
       </div>
       <div class="metric-card">
         <strong>100+</strong>
-        Architects, consultants, and industry stakeholders onboarded
+        Architects, interior consultants, and industry stakeholders onboarded
       </div>
       <div class="metric-card alt">
         <strong>87%</strong>
-        School's highest-ever examination result through experiential teaching
+        School&rsquo;s highest-ever examination result through experiential, industry-aligned teaching
       </div>
     </div>
   </section>
 
-  <section>
-    <h2>Core Competencies</h2>
+  <section id="capabilities">
+    <h2>Core Capabilities &amp; Leadership Tracks</h2>
     <div class="grid-3">
       <div class="card">
-        <h3>Operations &amp; Excellence</h3>
+        <h3>Operations &amp; Governance</h3>
         <ul>
-          <li>Business Operations &amp; Governance</li>
+          <li>Business Operations &amp; P&amp;L Ownership</li>
           <li>Lean Six Sigma (DMAIC) &amp; Root Cause Analysis</li>
           <li>Process Re-engineering &amp; SOP Standardisation</li>
           <li>KPI Dashboards &amp; SLA Management</li>
@@ -159,60 +238,35 @@ html
           <li>AI-Enabled Process Improvement</li>
           <li>Agentic AI &amp; Generative AI Workflows</li>
           <li>Power BI, Tableau, SQL &amp; Python</li>
-          <li>Change Management &amp; NLP Coaching</li>
+          <li>Change Adoption &amp; NLP Leadership Coaching</li>
         </ul>
       </div>
       <div class="card">
         <h3>Enterprise Systems &amp; Growth</h3>
         <ul>
           <li>SAP CRM 7.0 Functional Design</li>
-          <li>SIT/UAT, Data Migration &amp; Cutover</li>
-          <li>Strategic Planning &amp; Profitability</li>
+          <li>SIT/UAT, Data Migration &amp; Cutover Support</li>
+          <li>Strategic Planning &amp; Margin Expansion</li>
           <li>B2B Commercial Negotiations</li>
         </ul>
       </div>
     </div>
   </section>
 
-  <section style="margin-bottom: 2.5rem;">
-    <h2>Key Engagements &amp; Leadership</h2>
-    <div class="card case">
-      <h3>Independent Business Consultant — Business Operations &amp; Transformation (2023 – Present)</h3>
-      <ul>
-        <li><strong>MK Home Collections:</strong> Led a Lean Six Sigma DMAIC initiative cutting order-processing cycle time by 35% and lifting 7-day SLA compliance to 95%.</li>
-        <li><strong>V Fine Linens:</strong> Scaled the venture from inception, securing its first 14+ property hotel-chain contract.</li>
-        <li><strong>Greenline Eco Product Pvt Ltd (2026):</strong> Built Power BI KPI dashboards and deployed Generative AI workflows for manufacturing reporting and process mapping.</li>
-      </ul>
-    </div>
-    <div class="card case">
-      <h3>SAP CRM 7.0 Functional Consultant (Support Lead) — Mentored Enterprise Engagements</h3>
-      <ul>
-        <li>Contributed to global SAP CRM 7.0 programmes (including Heineken and Itella) across Sales, Marketing, Service, SIT/UAT (50–100 scenarios), and cutover support.</li>
-      </ul>
-    </div>
-    <div class="card case">
-      <h3>Business Development Manager — German Interior Solutions (2018–2019 | 2022)</h3>
-      <ul>
-        <li>Built an ~INR 3 Cr B2B pipeline and onboarded 100+ architects and interior consultants across luxury residential and hospitality projects.</li>
-      </ul>
-    </div>
-  </section>
+  <section id="engagements">
+    <h2>Selected Engagements &amp; Case Studies</h2>
+    <div class="grid-2">
+      <div class="card">
+        <h3>MK Home Collections &mdash; Order Fulfillment Transformation</h3>
+        <div class="meta">Independent Business Consultant &bull; Lean Six Sigma DMAIC</div>
+        <ul>
+          <li><span class="case-label">Challenge:</span> Order-processing bottlenecks and inconsistent 7-day fulfillment SLAs.</li>
+          <li><span class="case-label">Action:</span> Led end-to-end DMAIC process mapping, workflow redesign, and SOP standardisation.</li>
+          <li><span class="case-label">Outcome:</span> Cut order cycle time by <strong>35%</strong> and lifted 7-day SLA compliance to <strong>95%</strong>.</li>
+        </ul>
+      </div>
 
-  <section>
-    <h2>Education &amp; Credentials</h2>
-    <div class="card">
-      <ul>
-        <li><strong>Education:</strong> PG Diploma in Logistics &amp; Supply Chain Management &amp; B.Com — Bharathiar University (WES Verified)</li>
-        <li><strong>Certifications:</strong> Lean Six Sigma Black Belt • Project Governance &amp; PMO • SAP Cloud ERP Onboarding • Microsoft Power BI • Generative AI Mastery • NLP Practitioner</li>
-      </ul>
-    </div>
-  </section>
-
-</div>
-
-<footer>
-  Tamil Nadu, India • mnihatha@gmail.com • +91-93456 88919 • <a href="https://linkedin.com">LinkedIn</a>
-</footer>
-
-</body>
-</html>
+      <div class="card">
+        <h3>Greenline Eco Product Pvt Ltd &mdash; Manufacturing Excellence</h3>
+        <div class="meta">Business Operations &amp; Process Excellence Consultant &bull; Jan &ndash; May 2026</div>
+        <ul>
